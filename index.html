@@ -1,11 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>Login</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    
+
+    <main class="container">
+
+        <section class="login-card" id="loginCard">
+
+            <h1>Login</h1>
+
+            <p class="subtitle">
+                Entre com seu usuário e senha
+            </p>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+                    <label for="username">Usuário</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Digite seu usuário"
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Senha</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <button type="submit">
+                    Entrar
+                </button>
+
+                <p id="message" class="message"></p>
+
+            </form>
+
+        </section>
+
+
+        <section class="success-card hidden" id="successCard">
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+            <h1>Login realizado!</h1>
+
+            <p>
+                Seja bem-vindo.
+            </p>
+
+            <p id="welcomeUser"></p>
+
+            <button id="logoutButton">
+                Sair
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
