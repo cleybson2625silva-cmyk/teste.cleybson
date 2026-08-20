@@ -1,142 +1,32 @@
+function entrar() {
+    let usuario = document.getElementById("usuario").value;
+    let senha = document.getElementById("senha").value;
+    let mensagem = document.getElementById("mensagem");
 
-
-const usuarioCorreto = "admin";
-const senhaCorreta = "123456";
-
-
-
-
-const loginForm = document.getElementById("loginForm");
-
-const usernameInput = document.getElementById("username");
-
-const passwordInput = document.getElementById("password");
-
-const message = document.getElementById("message");
-
-const loginCard = document.getElementById("loginCard");
-
-const successCard = document.getElementById("successCard");
-
-const welcomeUser = document.getElementById("welcomeUser");
-
-const logoutButton = document.getElementById("logoutButton");
-
-
-
-loginForm.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    const username = usernameInput.value.trim();
-
-    const password = passwordInput.value;
-
-
-    
-
-    message.textContent = "";
-
-    message.className = "message";
-
-
-    
-
-    if (username === "" && password === "") {
-
-        mostrarErro("Preencha o usuário e a senha.");
-
+    if (usuario == "" || senha == "") {
+        mensagem.innerHTML = "Preencha todos os campos.";
         return;
     }
 
-
-    if (username === "") {
-
-        mostrarErro("Digite o usuário.");
-
-        usernameInput.focus();
-
+    if (senha.length != 6) {
+        mensagem.innerHTML = "A senha deve ter 6 caracteres.";
         return;
     }
 
-
-    if (password === "") {
-
-        mostrarErro("Digite a senha.");
-
-        passwordInput.focus();
-
+    if (usuario != "admin") {
+        mensagem.innerHTML = "Usuário não existe.";
         return;
     }
 
-
-   
-
-    if (username !== usuarioCorreto) {
-
-        mostrarErro("Usuário não encontrado.");
-
-        usernameInput.focus();
-
+    if (senha != "123456") {
+        mensagem.innerHTML = "Senha incorreta.";
         return;
     }
 
-
-   
- 
-    if (password !== senhaCorreta) {
-
-        mostrarErro("Senha incorreta.");
-
-        passwordInput.focus();
-
-        return;
-    }
-
-
-    message.textContent = "Login realizado com sucesso!";
-    message.className = "message success";
-
-    welcomeUser.textContent =
-        "Usuário conectado: " + username;
-
-
-    /
-
-    setTimeout(function () {
-
-        loginCard.classList.add("hidden");
-
-        successCard.classList.remove("hidden");
-
-    }, 500);
-
-});
-
-
-
-
-function mostrarErro(texto) {
-
-    message.textContent = texto;
-
-    message.className = "message error";
+    document.body.innerHTML = `
+        <div class="sucesso">
+            <h1>Login realizado!</h1>
+            <p>Bem-vindo, ${usuario}.</p>
+        </div>
+    `;
 }
-
-
-
-logoutButton.addEventListener("click", function () {
-
-    usernameInput.value = "";
-
-    passwordInput.value = "";
-
-    message.textContent = "";
-
-    message.className = "message";
-
-    successCard.classList.add("hidden");
-
-    loginCard.classList.remove("hidden");
-
-});
